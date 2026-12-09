@@ -3,6 +3,39 @@
 
 const BLOG_POSTS = [
   {
+    slug: 'como-enviar-cotizacion-por-whatsapp',
+    title: 'Cómo enviar una cotización por WhatsApp (y que se vea profesional)',
+    description: 'Paso a paso para mandar una cotización por WhatsApp: qué debe llevar, PDF o link, qué mensaje escribir y cómo dar seguimiento. Con ejemplo y cotizador gratis.',
+    date: '2026-12-09',
+    readMin: 5,
+    content: `
+<p>Casi todos los clientes en México piden precio por WhatsApp. El error más común es contestar con un precio suelto en el chat ("son 8 mil") y nada más. Así el cliente no sabe qué incluye, lo compara con otro más barato y se te cae la venta. Esta guía te dice cómo mandar una cotización que se vea seria.</p>
+<h2>1. No mandes un precio suelto: manda una cotización por escrito</h2>
+<p>Un mensaje con el puro número se pierde entre otros chats y no deja claro qué estás cobrando. Una cotización por escrito, con conceptos y total, se ve profesional, el cliente la puede reenviar a quien decide y te protege si después piden "extras".</p>
+<h2>2. Qué debe llevar la cotización</h2>
+<ul>
+<li><strong>Tus datos</strong>: nombre del negocio y teléfono.</li>
+<li><strong>Datos del cliente</strong> y la fecha.</li>
+<li><strong>Folio</strong> para identificarla si el cliente regresa días después.</li>
+<li><strong>Cada concepto</strong> con cantidad, precio unitario e importe. Separa material y mano de obra.</li>
+<li><strong>Subtotal, IVA (16%) y total</strong>, bien desglosados.</li>
+<li><strong>Vigencia</strong> del precio (por ejemplo, 15 días) y condiciones como el anticipo.</li>
+</ul>
+<p>Si tienes dudas con el IVA, aquí explicamos <a href="/blog/como-hacer-cotizacion-formal-con-iva">cómo hacer una cotización formal con IVA</a>.</p>
+<h2>3. ¿PDF, foto o link?</h2>
+<p><strong>PDF</strong> es lo más profesional: se ve igual en cualquier celular, se puede imprimir y reenviar. Una <strong>foto</strong> de una hoja escrita a mano funciona, pero se ve menos seria y a veces no se lee bien. Un <strong>link</strong> es práctico si el cliente lo abre desde el celular. Lo ideal es mandar el PDF y, si quieres, el link también.</p>
+<h2>4. El mensaje que acompaña la cotización</h2>
+<p>No mandes el archivo solo. Escribe dos o tres líneas:</p>
+<p>"Hola [Cliente], te mando la cotización que me pediste con folio [Folio]. Incluye material, mano de obra e IVA. El precio se respeta 15 días. Si quieres ajustar algo, dime y lo cambio."</p>
+<p>Más ejemplos listos para copiar en <a href="/mensajes-de-venta-por-whatsapp">mensajes de venta por WhatsApp</a>.</p>
+<h2>5. Da seguimiento (sin ser insistente)</h2>
+<p>Si no contesta, escribe a las 24 o 48 horas: "¿Pudiste revisar la cotización?". Y un segundo mensaje antes de que venza la vigencia. Más de eso suele molestar. Aquí tienes <a href="/mensajes-de-seguimiento-a-clientes-whatsapp">mensajes de seguimiento</a> para copiar.</p>
+<h2>Cómo hacerla en 2 minutos desde el celular</h2>
+<p>Con el <a href="/generador-de-cotizaciones?utm_source=blog_enviar_cotizacion">cotizador en línea de CotizaExpress</a> pegas la lista que te mandó el cliente (o le subes una captura de pantalla del chat), pones tus precios y sale la cotización con IVA, folio y total. Armarla es gratis; para descargar el PDF creas tu cuenta con 7 días gratis, sin tarjeta.</p>
+`,
+  },
+
+  {
     slug: 'como-automatizar-cotizaciones-whatsapp',
     title: 'Cómo cotizar por WhatsApp automáticamente: guía paso a paso (2026)',
     description: 'Guía práctica para automatizar cotizaciones por WhatsApp en México: qué necesitas, cuánto cuesta, y cómo empezar hoy sin conocimientos técnicos.',
