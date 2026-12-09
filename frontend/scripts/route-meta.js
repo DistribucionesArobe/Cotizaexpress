@@ -61,6 +61,18 @@ for (const [slug, d] of Object.entries(mensajes)) RUTAS[`/${slug}`] = { title: `
 const oficioMx = extraer('CotizadorOficio.js');
 for (const [slug, d] of Object.entries(oficioMx)) RUTAS[`/${slug}`] = { title: `${d.title} | CotizaExpress`, desc: d.desc, h1: d.h1 };
 
+// Artículos del blog: slug, title y description de src/data/blogPosts.js
+RUTAS['/blog'] = { title: 'Blog — Guías para vender más por WhatsApp | CotizaExpress', desc: 'Guías prácticas para negocios mexicanos: automatización de cotizaciones, WhatsApp Business, IVA, IA para PyMEs y más.', h1: 'Blog CotizaExpress' };
+{
+  const txt = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'blogPosts.js'), 'utf8');
+  const re = /slug:\s*'([a-z0-9-]+)',\s*\n\s*title:\s*'((?:[^'\\]|\\.)*)',\s*\n\s*description:\s*'((?:[^'\\]|\\.)*)'/g;
+  let m;
+  while ((m = re.exec(txt))) {
+    const t = m[2].replace(/\\'/g, "'");
+    RUTAS[`/blog/${m[1]}`] = { title: `${t} | CotizaExpress`, desc: m[3].replace(/\\'/g, "'"), h1: t };
+  }
+}
+
 const base = fs.readFileSync(path.join(BUILD, 'index.html'), 'utf8');
 
 function reemplazar(html, ruta, m) {
