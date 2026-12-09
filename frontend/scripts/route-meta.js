@@ -36,9 +36,9 @@ const RUTAS = {
     h1: 'Haz tu estimate y revisa cuánto te queda',
   },
   '/generador-de-cotizaciones': {
-    title: 'Generador de Cotizaciones con IVA — Lista en 2 minutos | CotizaExpress',
-    desc: 'Crea cotizaciones profesionales gratis: captura como en Excel o pega la lista del cliente, calcula IVA, revisa tu ganancia estimada y descarga el PDF con tu cuenta: 7 días gratis, sin tarjeta.',
-    h1: 'Haz una cotización profesional en 2 minutos',
+    title: 'Cotizador en Línea Gratis: Haz tu Cotización con IVA en 2 Minutos | CotizaExpress',
+    desc: 'Cotizador en línea gratis: pega la lista de tu cliente o captura como en Excel y sale tu cotización con IVA al 16%, folio y total. Desde el celular, sin instalar nada.',
+    h1: 'Cotizador en línea gratis: pega la lista de tu cliente y sale tu cotización',
   },
   '/distribuidoras': {
     title: 'CotizaBot para distribuidoras — Tus vendedores cotizan en segundos',
