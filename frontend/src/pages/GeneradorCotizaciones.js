@@ -88,6 +88,8 @@ export default function GeneradorCotizaciones() {
   const [leyendoFoto, setLeyendoFoto] = useState(false);
   const fotoRef = useRef(null);
 
+  const EJEMPLO_LISTA = '3 cubetas vinilica blanca 19L\n1 cubeta sellador 19L\n85 m2 mano de obra pintura\n1 cinta, plastico y lija';
+
   const parseLista = (texto) => {
     const crudas = [];
     (texto || '').split('\n').forEach(l => {
@@ -104,8 +106,10 @@ export default function GeneradorCotizaciones() {
   };
 
   const llenarTabla = (texto) => {
-    const filas = parseLista(texto);
+    let filas = parseLista(texto);
+    if (texto === EJEMPLO_LISTA) filas = filas.map((f, k) => ({ ...f, precio: ['1890', '1150', '45', '350'][k] || '' }));
     if (filas.length === 0) return;
+    evento(texto === EJEMPLO_LISTA ? 'generador_ejemplo' : 'generador_lista_pegada');
     setItems(prev => [...prev.filter(r => (r.desc || '').trim()), ...filas]);
     if (window.fbq) { try { window.fbq('trackCustom', 'GeneradorIA'); } catch (e) {} }
     document.getElementById('herramienta')?.scrollIntoView({ behavior: 'smooth' });
@@ -208,27 +212,35 @@ export default function GeneradorCotizaciones() {
         🎁 ¿Cotizas seguido? <strong>Prueba 7 días ilimitado gratis</strong> · después primer mes a $99, sin cargos automáticos →
       </a>
 
-      {/* Hero para tráfico de anuncios */}
+      {/* Hero: la herramienta arriba, sin bajar ni llenar datos primero */}
       <section className="print:hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white">
-        <div className="max-w-5xl mx-auto px-4 py-12 sm:py-16 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur rounded-full px-4 py-1.5 text-sm font-medium mb-5">
-            ⚡ Gratis 7 días · sin tarjeta · lista en 2 minutos
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold mb-4 leading-tight">
-            Haz una cotización profesional<br className="hidden sm:block"/> en <span className="text-yellow-300">2 minutos</span>
+        <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12 text-center">
+          <h1 className="text-3xl sm:text-5xl font-extrabold mb-3 leading-tight">
+            Pega la lista de tu cliente y sale tu <span className="text-yellow-300">cotización</span>
           </h1>
-          <p className="text-emerald-50 text-lg max-w-2xl mx-auto mb-6">
-            Captura como en Excel, pega la lista de tu cliente o <strong className="text-white">súbele una foto 📷</strong> — el IVA y el formato salen solos.
-          </p>
-          <a href="#herramienta">
-            <Button size="lg" className="bg-white text-emerald-700 hover:bg-emerald-50 text-lg font-bold px-8 py-6 shadow-xl">
-              Empezar mi cotización ↓
-            </Button>
-          </a>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-6 text-sm text-emerald-100">
-            <span>✅ IVA al 16% automático</span>
-            <span>✅ Se ve profesional</span>
-            <span>✅ PDF con folio para WhatsApp</span>
+          <p className="text-emerald-50 text-base sm:text-lg mb-5">Con IVA, folio y PDF para WhatsApp. Tú solo pones los precios.</p>
+          <div className="bg-white rounded-2xl p-4 shadow-2xl text-left">
+            <textarea
+              value={iaTexto}
+              onChange={e => setIaTexto(e.target.value)}
+              rows={4}
+              placeholder={'Pega aquí la lista tal como te la mandaron:\n10 cemento gris\n5 varilla 3/8\n85 m2 mano de obra pintura'}
+              className="w-full px-4 py-3 border-2 border-emerald-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-base text-slate-900"
+            />
+            <div className="flex flex-col sm:flex-row gap-2 mt-3">
+              <Button onClick={() => llenarTabla(iaTexto.trim() ? iaTexto : EJEMPLO_LISTA)} disabled={leyendoFoto} size="lg" className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-lg font-bold py-6">
+                {iaTexto.trim() ? '✨ Armar mi cotización' : '✨ Probar con un ejemplo'}
+              </Button>
+              <Button type="button" variant="outline" onClick={() => fotoRef.current && fotoRef.current.click()} disabled={leyendoFoto} size="lg" className="border-emerald-300 text-emerald-700 hover:bg-emerald-50 bg-white py-6">
+                {leyendoFoto ? '📷 Leyendo...' : '📷 Subir foto o screenshot'}
+              </Button>
+              <input ref={fotoRef} type="file" accept="image/*" onChange={subirFotoGen} className="hidden" />
+            </div>
+            <a href="#herramienta" className="block text-center text-sm text-slate-500 underline mt-3">O captúrala a mano como en Excel ↓</a>
+          </div>
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-1 mt-5 text-sm text-emerald-100">
+            <span>✅ Sin registrarte para armarla</span>
+            <span>✅ IVA 16% automático</span>
             <span>💰 Revisa cuánto te queda</span>
           </div>
         </div>
@@ -268,7 +280,7 @@ export default function GeneradorCotizaciones() {
 
       <main id="herramienta" className="max-w-5xl mx-auto px-4 py-12">
         <div className="print:hidden text-center mb-8">
-          <p className="text-sm font-bold text-emerald-700 uppercase tracking-wide">Paso 1 · Llena tus datos — la vista previa se arma sola 👉</p>
+          <p className="text-sm font-bold text-emerald-700 uppercase tracking-wide">Revisa tus renglones, pon tus precios y descárgala 👉</p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
@@ -327,31 +339,9 @@ export default function GeneradorCotizaciones() {
                   </div>
                 )}
 
-                <Button onClick={() => { guardarBorrador(); setShowUpsell(true); if (window.fbq) { try { window.fbq('track', 'Lead'); } catch (e) {} } }} className="w-full bg-emerald-600 hover:bg-emerald-700 text-lg py-6">
+                <Button onClick={() => { guardarBorrador(); setShowUpsell(true); evento('generador_descargar_click'); if (window.fbq) { try { window.fbq('track', 'Lead'); } catch (e) {} } }} className="w-full bg-emerald-600 hover:bg-emerald-700 text-lg py-6">
                   📄 Descargar mi cotización
                 </Button>
-              </CardContent>
-            </Card>
-
-            {/* Magia IA */}
-            <Card className="mt-6 shadow-xl border-2 border-violet-200 rounded-2xl bg-violet-50/40">
-              <CardContent className="pt-6 space-y-3">
-                <p className="font-bold text-slate-900">🤖 ¿Te mandaron la lista? CotizaBot la llena por ti</p>
-                <textarea
-                  value={iaTexto}
-                  onChange={e => setIaTexto(e.target.value)}
-                  rows={3}
-                  placeholder={'Pega la lista tal como te la mandaron:\n10 cemento gris\n5 varilla 3/8, 200 block...'}
-                  className="w-full px-4 py-3 border border-violet-200 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 text-sm bg-white"
-                />
-                <div className="flex flex-wrap gap-2">
-                  <Button onClick={() => llenarTabla(iaTexto)} disabled={leyendoFoto} className="bg-violet-600 hover:bg-violet-700">✨ Llenar la tabla</Button>
-                  <Button type="button" variant="outline" onClick={() => fotoRef.current && fotoRef.current.click()} disabled={leyendoFoto} className="border-violet-300 text-violet-700 hover:bg-violet-100 bg-white">
-                    {leyendoFoto ? '📷 Leyendo tu imagen...' : '📷 O súbele un screenshot / foto'}
-                  </Button>
-                  <input ref={fotoRef} type="file" accept="image/*" onChange={subirFotoGen} className="hidden" />
-                </div>
-                <p className="text-xs text-slate-500">Desde tu celular: toma screenshot del WhatsApp del cliente y súbelo — tú solo pones los precios.</p>
               </CardContent>
             </Card>
 
