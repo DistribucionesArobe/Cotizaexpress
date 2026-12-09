@@ -330,6 +330,7 @@ function AppRoutes() {
             <Route path="/mensajes-para-recuperar-clientes-whatsapp" element={<MensajesWhatsApp slug="mensajes-para-recuperar-clientes-whatsapp" />} />
             <Route path="/mensajes-de-seguimiento-a-clientes-whatsapp" element={<MensajesWhatsApp slug="mensajes-de-seguimiento-a-clientes-whatsapp" />} />
             <Route path="/saludos-para-clientes-whatsapp" element={<MensajesWhatsApp slug="saludos-para-clientes-whatsapp" />} />
+            <Route path="/mensajes-de-venta-por-whatsapp" element={<MensajesWhatsApp slug="mensajes-de-venta-por-whatsapp" />} />
             <Route path="/cuanto-cobrar-por-pintar" element={<CuantoCobrar slug="cuanto-cobrar-por-pintar" />} />
             <Route path="/cuanto-cobrar-por-drywall" element={<CuantoCobrar slug="cuanto-cobrar-por-drywall" />} />
             <Route path="/cuanto-cobrar-por-instalar-piso" element={<CuantoCobrar slug="cuanto-cobrar-por-instalar-piso" />} />
