@@ -171,10 +171,10 @@ export default function GeneradorCotizaciones() {
   return (
     <div className="min-h-screen bg-slate-50">
       <Helmet>
-        <title>Generador de Cotizaciones con IVA — Hazla en 2 minutos | CotizaExpress</title>
-        <meta name="description" content="Crea cotizaciones profesionales gratis: agrega tus productos, calcula IVA al 16% automáticamente y descarga el PDF con tu cuenta (7 días gratis, sin tarjeta), desde tu celular." />
+        <title>Cotizador en Línea Gratis: Haz tu Cotización con IVA en 2 Minutos | CotizaExpress</title>
+        <meta name="description" content="Cotizador en línea gratis: pega la lista de tu cliente o captura como en Excel y sale tu cotización con IVA al 16%, folio y total. Desde el celular, sin instalar nada." />
         <link rel="canonical" href="https://cotizaexpress.com/generador-de-cotizaciones" />
-        <meta property="og:title" content="Generador de Cotizaciones Gratis con IVA" />
+        <meta property="og:title" content="Cotizador en línea gratis con IVA" />
         <meta property="og:description" content="Crea una cotización profesional con IVA y descárgala en PDF. 7 días gratis, sin tarjeta." />
         <meta property="og:url" content="https://cotizaexpress.com/generador-de-cotizaciones" />
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
@@ -215,6 +215,7 @@ export default function GeneradorCotizaciones() {
       {/* Hero: la herramienta arriba, sin bajar ni llenar datos primero */}
       <section className="print:hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white">
         <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12 text-center">
+          <p className="text-sm font-bold uppercase tracking-wide text-emerald-100 mb-2">Cotizador en línea gratis</p>
           <h1 className="text-3xl sm:text-5xl font-extrabold mb-3 leading-tight">
             Pega la lista de tu cliente y sale tu <span className="text-yellow-300">cotización</span>
           </h1>
@@ -406,9 +407,11 @@ export default function GeneradorCotizaciones() {
         </div>
 
         {/* Contenido SEO */}
-        <details className="mt-16 print:hidden text-slate-400">
-          <summary className="text-xs cursor-pointer hover:text-slate-500">Más información sobre cotizaciones ▾</summary>
-        <section className="mt-6 text-slate-500">
+        <section className="mt-16 print:hidden text-slate-500">
+          <h2 className="text-2xl font-bold text-slate-700 mb-3">Cotizador en línea gratis: crea tu cotización online en 2 minutos</h2>
+          <p className="text-slate-600 mb-3 max-w-3xl">Este cotizador online funciona desde el navegador de tu celular o computadora, sin instalar nada. Pega la lista que te mandó tu cliente por WhatsApp (o súbele una foto) y la tabla se llena sola; tú pones tus precios y el cotizador calcula el IVA al 16%, el subtotal y el total. Sirve para crear cotizaciones en línea de materiales, mano de obra o servicios: pintura, herrería, tablaroca, electricidad, plomería, ferretería y más.</p>
+          <p className="text-slate-600 mb-8 max-w-3xl">Armar la cotización es gratis y no pide registro. Para descargarla en PDF con folio y mandarla por WhatsApp creas tu cuenta: 7 días gratis, sin tarjeta. ¿Primera vez? Lee <Link to="/blog/como-enviar-cotizacion-por-whatsapp" className="text-emerald-600 font-medium">cómo enviar una cotización por WhatsApp</Link>.</p>
+
           <h2 className="text-2xl font-bold text-slate-700 mb-3">Cómo hacer una cotización profesional</h2>
           <p className="text-slate-600 mb-3 max-w-3xl">Una buena cotización incluye los datos de tu negocio, los del cliente, el detalle de productos con precios, el subtotal, el IVA desglosado al 16% y el total. Este generador arma todo automáticamente: tú solo capturas los productos y descargas el PDF listo para enviar por WhatsApp o correo.</p>
           <p className="text-slate-600 mb-8 max-w-3xl">¿Necesitas desglosar o agregar IVA a un monto suelto? Usa nuestra <Link to="/calculadora-iva" className="text-emerald-600 font-medium">calculadora de IVA gratis</Link>. Y si tu negocio cotiza todos los días, <Link to="/" className="text-emerald-600 font-medium">CotizaBot</Link> lo automatiza por WhatsApp.</p>
@@ -425,7 +428,6 @@ export default function GeneradorCotizaciones() {
             ))}
           </div>
         </section>
-        </details>
       </main>
     </div>
   );

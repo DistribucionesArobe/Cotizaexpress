@@ -133,6 +133,50 @@ export const MENSAJES = {
       ['¿Qué poner en el mensaje de fuera de horario?', 'Tu horario, cuándo vas a contestar y una invitación a dejar su lista o pedido para atenderlo primero.'],
     ],
   },
+  'mensajes-de-venta-por-whatsapp': {
+    emoji: '💸',
+    h1: 'Mensajes de venta por WhatsApp: ejemplos para copiar',
+    metaTitle: 'Mensajes de Venta por WhatsApp: 18 Ejemplos para Copiar y Vender Más (2026)',
+    metaDesc: 'Ejemplos de mensajes de venta por WhatsApp: presentar tu servicio, mandar precio, responder "está caro", cerrar la venta y dar seguimiento sin ser insistente. Cópialos con un toque.',
+    intro: 'Mensajes cortos para vender por WhatsApp sin sonar a robot ni a comercial. Cambia lo que está entre [corchetes] por tus datos.',
+    grupos: [
+      ['📣 Presentar tu producto o servicio', [
+        'Hola [Cliente], soy [Nombre] de [Negocio]. Hacemos [servicio] en [zona]. Si me mandas fotos o medidas del trabajo, hoy mismo te paso precio.',
+        'Hola, gracias por tu interés en [producto]. Lo tenemos en [opciones]. ¿Para qué lo vas a usar? Así te recomiendo el que más te conviene.',
+        'Buen día [Cliente]. Te comparto lo que incluye el trabajo: [materiales], mano de obra y limpieza al terminar. ¿Te armo la cotización?',
+      ]],
+      ['🧾 Mandar el precio', [
+        'Listo [Cliente], aquí está tu cotización con folio [Folio]: [link]. Incluye IVA y el detalle de cada concepto. El precio se respeta [15] días.',
+        'Te mando la cotización por escrito para que la revises con calma: [link]. Si quieres ajustar algo (material, cantidades), dime y lo cambio.',
+        'Te paso dos opciones: la básica en $[monto] y la completa en $[monto], que incluye [extra]. ¿Cuál te late más?',
+      ]],
+      ['🤔 Cuando te dicen "está caro"', [
+        'Te entiendo. La diferencia está en [material/garantía/tiempo]. Si quieres, ajusto la cotización quitando [concepto] para que quede en $[monto].',
+        'Gracias por decirme. ¿Con qué lo estás comparando? Así reviso si es lo mismo o si a la otra le falta algo, y te digo honestamente.',
+        'Puedo respetarte este precio si apartamos esta semana con un anticipo del [50]%. ¿Te funciona?',
+      ]],
+      ['✅ Cerrar la venta', [
+        '¿Te parece si lo agendamos para el [día]? Con el anticipo de $[monto] te aparto la fecha y el material.',
+        'Para arrancar solo necesito el anticipo de $[monto]. Te paso los datos para transferir: [datos]. En cuanto llegue te confirmo la fecha.',
+        'Perfecto, quedamos así: [resumen del trabajo], total $[monto], empezamos el [día]. ¿Me confirmas con un "va"?',
+      ]],
+      ['🔁 Seguimiento sin ser insistente', [
+        'Hola [Cliente], ¿pudiste revisar la cotización? Si tienes dudas, con gusto te las resuelvo por aquí o en una llamada.',
+        '[Cliente], solo para avisarte que el precio de tu cotización vence el [fecha]. Si quieres apartarlo, aquí estoy.',
+        'Hola, ¿sigue en pie lo de [trabajo]? Si ya lo resolviste, no hay problema, me ayuda saberlo para no molestarte 🙏',
+      ]],
+      ['🏷️ Promociones y clientes anteriores', [
+        'Hola [Cliente], este mes tenemos [promoción] en [servicio/producto]. Como ya has trabajado con nosotros, te aviso primero.',
+        'Hola [Cliente], ¿cómo quedó el [trabajo anterior]? Si necesitas algo más o conoces a alguien que lo ocupe, te lo agradezco mucho.',
+        'Tenemos agenda libre la próxima semana. Si tienes algún trabajo pendiente, es buen momento para cotizarlo.',
+      ]],
+    ],
+    faq: [
+      ['¿Cómo vender por WhatsApp sin ser insistente?', 'Contesta rápido, manda el precio por escrito y con detalle, y da máximo dos seguimientos: uno a las 24-48 horas y otro antes de que venza el precio. Siempre deja la puerta abierta para que el cliente diga que no.'],
+      ['¿Qué escribir cuando el cliente dice que está caro?', 'No bajes el precio de inmediato. Explica qué incluye, pregunta con qué lo compara y ofrece una opción más sencilla quitando conceptos, o una condición (anticipo, fecha) a cambio de respetar el precio.'],
+      ['¿Cómo mandar el precio por WhatsApp de forma profesional?', 'En vez de un precio suelto en el chat, manda una cotización con folio, conceptos, IVA y vigencia. La puedes hacer gratis en 2 minutos con el cotizador en línea de CotizaExpress y mandarla por WhatsApp.'],
+    ],
+  },
 };
 
 function Mensaje({ texto }) {
@@ -207,9 +251,9 @@ export default function MensajesWhatsApp({ slug }) {
         ))}
 
         <div className="bg-white border-2 border-emerald-200 rounded-2xl p-5 mb-10">
-          <p className="font-bold text-slate-900 mb-1">🤖 ¿Contestas los mismos mensajes todo el día?</p>
-          <p className="text-sm text-slate-600 mb-3">CotizaBot contesta solo en tu WhatsApp: lee lo que pide el cliente, busca tus precios y responde la cotización con PDF en segundos, 24/7.</p>
-          <Link to="/" className="text-emerald-700 font-semibold text-sm underline">Ver cómo funciona →</Link>
+          <p className="font-bold text-slate-900 mb-1">⚡ ¿Te piden precio por WhatsApp todos los días?</p>
+          <p className="text-sm text-slate-600 mb-3">Pega la lista que te mandó el cliente y sale la cotización con IVA, folio y PDF en segundos. Tú la revisas y la mandas con tu nombre.</p>
+          <Link to={`/generador-de-cotizaciones?utm_source=${slug}`} className="text-emerald-700 font-semibold text-sm underline">Probar el cotizador gratis →</Link>
         </div>
 
         <h2 className="text-xl font-bold text-slate-900 mb-4">Preguntas frecuentes</h2>
